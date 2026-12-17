@@ -1,0 +1,43 @@
+---
+layout: alex
+title: "The Padlocked Vault"
+description: "Challenge 01: Bypass the access-denied shield and disabled button using the Elements tab."
+permalink: /padlocked-vault/
+sitemap: false
+challenge_id: "padlocked-vault"
+tier: "Level 1 · Elements Tab"
+hint1: "Right-click the dark 'ACCESS DENIED' box and pick Inspect. Delete that overlay <div> using Backspace or Delete!"
+hint2: "Now the 'Open the Vault' button is visible, but still disabled. Double-click the word 'disabled' on the <button> tag in Elements and delete it!"
+victory_message: "Boom! You cleared the guard shield AND unlocked the disabled button like a pro."
+lesson: "HTML shields and 'disabled' attributes only exist inside your own browser tab. Deleting an overlay or editing an attribute instantly changes what your screen lets you click."
+next_url: "/invisible-ink/"
+challenge_script: "/assets/alex/padlocked-vault.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #01 &middot; Elements Tab</p>
+  <h1>The Padlocked Vault</h1>
+  <p class="challenge-mission">
+    A giant security shield is blocking the vault button, and even underneath, the button is locked with a
+    <code>disabled</code> attribute. Use the <strong>Elements</strong> tab in DevTools to clear the way and click
+    <strong>Open the Vault</strong>!
+  </p>
+</section>
+
+<section class="stage-card">
+  <h2 class="stage-title">Vault Door</h2>
+  <div id="vault-box" class="vault-box">
+    <svg class="vault-icon" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    <p id="vault-status-text">The treasure vault awaits an authorized click.</p>
+    <button id="claim-btn" type="button" class="btn btn-primary vault-btn" disabled>Open the Vault</button>
+
+    <div id="security-shield" class="security-shield">
+      <span class="shield-warning">ACCESS DENIED</span>
+      <h2>Grown-Ups Only!</h2>
+      <p>This security wall blocks anyone from clicking the vault button underneath. Good luck getting past me!</p>
+    </div>
+  </div>
+</section>

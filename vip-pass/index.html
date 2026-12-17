@@ -1,0 +1,46 @@
+---
+layout: alex
+title: "VIP Pass Only"
+description: "Challenge 04: Edit Local Storage values in the Application tab to become a VIP Admin."
+permalink: /vip-pass/
+sitemap: false
+challenge_id: "vip-pass"
+tier: "Level 2 · Application Tab"
+hint1: "Open DevTools and click the Application tab (you might need to click >> to see it). Look under Storage -> Local Storage on the left!"
+hint2: "Click the website URL under Local Storage, double-click 'false' next to isAdmin and type true, then change vipCoins to 1000 (or more) and click Re-Check VIP Pass!"
+victory_message: "Welcome to the VIP Lounge, Admin! The bouncer checked your badge and never suspected a thing."
+lesson: "Local Storage lives right on your own computer. Websites should never trust values stored in localStorage or cookies without checking a real server first."
+next_url: "/one-shot-safe/"
+challenge_script: "/assets/alex/vip-pass.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #04 &middot; Application Tab</p>
+  <h1>VIP Pass Only</h1>
+  <p class="challenge-mission">
+    This VIP club only lets in visitors whose browser says <code>isAdmin = &quot;true&quot;</code> AND who hold at least
+    <code>1000</code> <code>vipCoins</code>. Open the <strong>Application</strong> tab in DevTools and rewrite your browser&rsquo;s memory!
+  </p>
+</section>
+
+<section class="stage-card">
+  <div id="velvet-rope" class="velvet-rope">
+    <h2 id="vip-headline" style="margin:0 0 6px;">Velvet Rope Closed</h2>
+    <p id="vip-subline" style="margin:0;">Sorry kid, normal visitors stay outside the velvet rope.</p>
+  </div>
+
+  <div class="vip-status-grid">
+    <div id="card-is-admin" class="vip-meter-card">
+      <p class="vip-meter-label">localStorage.isAdmin</p>
+      <p id="val-is-admin" class="vip-meter-value">false</p>
+      <p class="vip-meter-req">Required: <code>true</code></p>
+    </div>
+    <div id="card-vip-coins" class="vip-meter-card">
+      <p class="vip-meter-label">localStorage.vipCoins</p>
+      <p id="val-vip-coins" class="vip-meter-value">5</p>
+      <p class="vip-meter-req">Required: <code>1000+</code></p>
+    </div>
+  </div>
+
+  <button type="button" id="recheck-vip-btn" class="btn btn-primary">Re-Check VIP Pass</button>
+</section>

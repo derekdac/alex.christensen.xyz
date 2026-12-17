@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% if page.is_hub %}{{ page.title | escape }}{% else %}{{ page.title | escape }} — Alex's Challenge Lab{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: 'Interactive Chrome DevTools puzzle challenge.' | escape }}">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/alex/alex.css?v=2">
+</head>
+<body class="lab-body"{% if page.is_hub %} data-hub="true"{% endif %}{% if page.challenge_id %} data-challenge-id="{{ page.challenge_id }}"{% endif %}>
+  <header class="lab-header">
+    <div class="lab-container lab-header-inner">
+      {% if page.is_hub %}
+      <a class="lab-brand" href="/">
+        <span class="lab-brand-mark" aria-hidden="true">LAB</span>
+        <span class="lab-brand-text">Alex&rsquo;s Challenge Lab</span>
+      </a>
+      <div class="lab-header-meta">
+        <span id="hub-progress-pill" class="status-pill">0 / 10 Cracked</span>
+        <a class="lab-home-link" href="https://christensen.xyz">christensen.xyz</a>
+      </div>
+      {% else %}
+      <a class="lab-back-link" href="/">&larr; All Challenges</a>
+      <div class="lab-header-meta">
+        {% if page.tier %}<span class="lab-tier-label">{{ page.tier }}</span>{% endif %}
+        <span id="challenge-status-badge" class="status-badge is-locked">Locked</span>
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <main class="lab-main">
+    <div class="lab-container">
+      {{ content }}
+
+      {% if page.challenge_id %}
+      <section id="victory-card" class="victory-card" hidden aria-live="polite">
+        <div class="victory-header">
+          <div class="victory-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+              <path d="M4 22h16"></path>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+            </svg>
+          </div>
+          <div>
+            <p class="victory-kicker">Challenge Cracked!</p>
+            <h2 class="victory-title">{{ page.title }} — Solved!</h2>
+          </div>
+        </div>
+        <p class="victory-message">{{ page.victory_message | escape }}</p>
+        <div class="victory-lesson">
+          <h3>Why This Worked</h3>
+          <p>{{ page.lesson | escape }}</p>
+        </div>
+        <div class="victory-actions">
+          {% if page.next_url %}
+          <a href="{{ page.next_url }}" class="btn btn-primary">Next Challenge &rarr;</a>
+          {% endif %}
+          <a href="/" class="btn btn-secondary">All Challenges</a>
+        </div>
+      </section>
+
+      <section id="hint-drawer" class="hint-drawer" aria-label="Hints">
+        <div class="hint-controls">
+          <button type="button" id="hint-btn-1" class="btn btn-hint">Need a hint?</button>
+          <button type="button" id="hint-btn-2" class="btn btn-hint" hidden>Still stuck? Show Hint #2</button>
+          <button type="button" id="show-victory-btn" class="btn btn-ghost" hidden>Show Victory Note</button>
+        </div>
+        <div id="hint-box-1" class="hint-box" hidden>
+          <span class="hint-tag">Hint #1</span>
+          <p>{{ page.hint1 | escape }}</p>
+        </div>
+        <div id="hint-box-2" class="hint-box is-step2" hidden>
+          <span class="hint-tag">Hint #2</span>
+          <p>{{ page.hint2 | escape }}</p>
+        </div>
+      </section>
+      {% endif %}
+    </div>
+  </main>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <script src="/assets/alex/alex.js?v=2"></script>
+  {% if page.challenge_script %}
+  <script src="{{ page.challenge_script }}"></script>
+  {% endif %}
+</body>
+</html>

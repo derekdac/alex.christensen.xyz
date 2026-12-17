@@ -1,0 +1,34 @@
+---
+layout: alex
+title: "Catch Me If You Can"
+description: "Challenge 03: Outsmart a runaway button that dodges your mouse cursor."
+permalink: /catch-me/
+sitemap: false
+challenge_id: "catch-me"
+tier: "Level 1 · Elements Tab"
+hint1: "Your mouse triggers the dodge event — what about your keyboard? Or look at the Event Listeners tab in Elements!"
+hint2: "Option A: Press Tab until the button is focused, then hit Enter! Option B: Inspect the button so it shows == $0, open Console, and run $0.click()!"
+victory_message: "Gotcha! That sneaky button never stood a chance against your keyboard and DevTools."
+lesson: "Buttons can run JavaScript on mouse hover, but DevTools lets you remove event listeners, navigate with Tab + Enter, or trigger $0.click() directly from the Console."
+next_url: "/vip-pass/"
+challenge_script: "/assets/alex/catch-me.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #03 &middot; Elements &amp; Listeners</p>
+  <h1>Catch Me If You Can</h1>
+  <p class="challenge-mission">
+    Every time your mouse touches this button, it teleports somewhere else! Find a clever way to click
+    <strong>Catch Me!</strong> anyway.
+  </p>
+</section>
+
+<section class="stage-card">
+  <div class="catch-hud">
+    <span class="catch-counter">Dodges: <span id="dodge-count">0</span></span>
+    <p id="catch-taunt" class="catch-taunt">Bet you can&rsquo;t click me with your mouse!</p>
+  </div>
+  <div id="catch-arena" class="catch-arena">
+    <button id="runaway-btn" type="button" class="btn btn-primary">Catch Me!</button>
+  </div>
+</section>

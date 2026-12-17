@@ -1,0 +1,41 @@
+---
+layout: alex
+title: "Pocket-Sized Portal"
+description: "Challenge 10: Final Boss — Spoof a phone viewport using Chrome DevTools Device Mode."
+permalink: /pocket-portal/
+sitemap: false
+challenge_id: "pocket-portal"
+tier: "Level 4 · Final Boss"
+hint1: "Desktop Chrome won't let you drag a normal window narrower than ~500px, and this portal needs 430px or less! Look at the very top-left corner of DevTools for the little phone + tablet icon (Toggle Device Toolbar)."
+hint2: "Click the Toggle Device Toolbar icon (or press Ctrl+Shift+M / Cmd+Shift+M), then pick a phone preset like iPhone 12 Pro or Pixel 7 in the top dropdown!"
+victory_message: "FINAL BOSS CONQUERED! You mastered Elements, Styles, Event Listeners, Local Storage, Console, Sources, MutationObservers, and Device Mode!"
+lesson: "Websites cannot tell for sure what physical device you are holding. DevTools lets you test or pretend to be any phone screen size in one click."
+challenge_script: "/assets/alex/pocket-portal.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #10 &middot; Final Boss</p>
+  <h1>Pocket-Sized Portal</h1>
+  <p class="challenge-mission">
+    This final portal rejects wide desktop screens and only opens on a phone-sized viewport (<code>430px</code> wide or
+    narrower). Shrink your browser&rsquo;s viewport using Chrome DevTools&rsquo; <strong>Device Toolbar</strong> to step inside!
+  </p>
+</section>
+
+<section class="stage-card">
+  <div id="portal-scanner" class="portal-scanner">
+    <p id="portal-badge" class="status-badge is-locked">Giant Screen Detected &mdash; Phones Only!</p>
+    <p id="width-readout" class="width-readout">--- px</p>
+    <p class="portal-target">Target viewport width: &le; 430px</p>
+
+    <div class="progress-track" aria-hidden="true" style="margin-bottom:18px;">
+      <div id="portal-bar" class="progress-fill"></div>
+    </div>
+
+    <p id="portal-message" style="margin:0 0 14px;">Your screen is still too wide for the pocket portal.</p>
+
+    <button type="button" id="portal-enter-btn" class="btn btn-emerald vault-btn" hidden>
+      Step Through the Pocket Portal
+    </button>
+  </div>
+</section>

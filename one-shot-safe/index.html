@@ -1,0 +1,46 @@
+---
+layout: alex
+title: "One-Shot Safe"
+description: "Challenge 05: Reset a browser lockout stored in Local Storage and enter the safe code."
+permalink: /one-shot-safe/
+sitemap: false
+challenge_id: "one-shot-safe"
+tier: "Level 2 · Application Tab"
+hint1: "Guess any 3-digit number first to see what the safe tells you! Once it locks you out, check Application -> Local Storage."
+hint2: "Find the key named oneShotLockedOut in Local Storage and delete it (or change 'true' to 'false'). Then enter the secret code 482!"
+victory_message: "Safe cracked! Even a 'permanent' lockout is easy to undo when the lock only lives in your browser."
+lesson: "Any limit or lockout saved only in Local Storage or cookies can be cleared by deleting the key, clearing site data, or opening an Incognito window."
+next_url: "/click-10000/"
+challenge_script: "/assets/alex/one-shot-safe.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #05 &middot; Application Tab</p>
+  <h1>One-Shot Safe</h1>
+  <p class="challenge-mission">
+    This ultra-strict safe gives you <strong>ONE</strong> guess at its 3-digit secret code (<code>000</code>&ndash;<code>999</code>).
+    Guess wrong once and it locks you out forever&hellip; or does it?
+  </p>
+</section>
+
+<section class="stage-card">
+  <div class="safe-chassis">
+    <div id="safe-display" class="safe-display">
+      STATUS: READY &mdash; Enter 3-digit combination (1 attempt allowed).
+    </div>
+
+    <form id="safe-form" class="inline-form" novalidate>
+      <label for="safe-code-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">3-digit safe code</label>
+      <input
+        type="text"
+        id="safe-code-input"
+        class="lab-input"
+        maxlength="3"
+        inputmode="numeric"
+        placeholder="Enter 3 digits (e.g. 123)"
+        autocomplete="off"
+      >
+      <button type="submit" id="safe-submit-btn" class="btn btn-primary">Try Code</button>
+    </form>
+  </div>
+</section>

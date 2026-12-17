@@ -1,0 +1,42 @@
+---
+layout: alex
+title: "The Glass Lockbox"
+description: "Challenge 08: Read client-side JavaScript in the Sources tab to uncover a secret password."
+permalink: /source-secret/
+sitemap: false
+challenge_id: "source-secret"
+tier: "Level 3 · Sources Tab"
+hint1: "Open the Sources tab in DevTools. Under Page on the left, expand assets -> alex and click source-secret.js!"
+hint2: "Read lines 7-12 in source-secret.js! Put partA + '-' + partB + '-' + partC together and enter galactic-ninja-waffle!"
+victory_message: "Crystal clear! Reading the source code turned a glass lockbox into an open book."
+lesson: "Putting a secret password inside JavaScript sent to the browser is like writing your diary on glass — anyone can open the Sources tab and read every line."
+next_url: "/regenerating-shield/"
+challenge_script: "/assets/alex/source-secret.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #08 &middot; Sources Tab</p>
+  <h1>The Glass Lockbox</h1>
+  <p class="challenge-mission">
+    This lockbox checks your password right inside the browser&rsquo;s JavaScript! Open the <strong>Sources</strong> tab in
+    DevTools, find <code>assets/alex/source-secret.js</code>, and read the secret code.
+  </p>
+</section>
+
+<section class="stage-card">
+  <div class="lockbox-panel">
+    <h2 class="stage-title">Enter the Secret Passphrase</h2>
+    <form id="lockbox-form" class="inline-form" novalidate>
+      <label for="lockbox-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Secret passphrase</label>
+      <input
+        type="text"
+        id="lockbox-input"
+        class="lab-input"
+        placeholder="word-word-word"
+        autocomplete="off"
+      >
+      <button type="submit" class="btn btn-primary">Unlock Box</button>
+    </form>
+    <p id="lockbox-feedback" class="feedback-banner" hidden></p>
+  </div>
+</section>

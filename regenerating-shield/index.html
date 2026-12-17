@@ -1,0 +1,39 @@
+---
+layout: alex
+title: "The Regenerating Shield"
+description: "Challenge 09: Boss Battle 1 — Bypass a self-healing MutationObserver overlay without deleting it."
+permalink: /regenerating-shield/
+sitemap: false
+challenge_id: "regenerating-shield"
+tier: "Level 4 · Boss Battle"
+hint1: "Try deleting the red #forcefield-overlay <div> in Elements — watch what happens! It watches for deleted nodes and grows right back. What if you DON'T delete it, and instead make it disappear with CSS?"
+hint2: "Select <div id=\"forcefield-overlay\"> in Elements, then in the Styles panel under element.style { } add display: none; (or visibility: hidden; or pointer-events: none;). Or run shieldObserver.disconnect() in Console!"
+victory_message: "Boss defeated! Instead of fighting the MutationObserver head-on, you slipped right through it with CSS."
+lesson: "Websites can use MutationObserver to guard against deleted elements, but hiding an overlay with CSS (display: none) leaves the HTML node intact while letting you click straight through!"
+next_url: "/pocket-portal/"
+challenge_script: "/assets/alex/regenerating-shield.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #09 &middot; Boss Battle 1</p>
+  <h1>The Regenerating Shield</h1>
+  <p class="challenge-mission">
+    You already know how to delete HTML overlays &mdash; so this boss installed a <code>MutationObserver</code> that
+    instantly rebuilds its forcefield if you delete it! Outsmart the self-healing shield and click
+    <strong>Deactivate Reactor &amp; Claim Victory</strong>.
+  </p>
+</section>
+
+<section class="stage-card">
+  <h2 class="stage-title">Boss Reactor Core</h2>
+  <div id="boss-arena" class="boss-arena">
+    <p id="boss-reactor-text">The reactor core sits unprotected underneath the forcefield.</p>
+    <button type="button" id="boss-trophy-btn" class="btn btn-primary vault-btn">Deactivate Reactor &amp; Claim Victory</button>
+
+    <div id="forcefield-overlay" class="forcefield-overlay">
+      <span id="regen-badge" class="regen-badge">BOSS FORCEFIELD ACTIVE</span>
+      <h2>Delete Me If You Dare!</h2>
+      <p id="regen-taunt">If you delete this shield, my MutationObserver grows a new one instantly!</p>
+    </div>
+  </div>
+</section>

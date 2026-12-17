@@ -1,0 +1,32 @@
+---
+layout: alex
+title: "The Time Freeze"
+description: "Challenge 07: Fast-forward a 24-hour JavaScript countdown timer using Sources and Console."
+permalink: /time-freeze/
+sitemap: false
+challenge_id: "time-freeze"
+tier: "Level 3 · Console & Sources"
+hint1: "Open the Sources tab in DevTools and look inside assets/alex/time-freeze.js to see what variable counts down the seconds (or what function unlocks the vault)!"
+hint2: "In the Console, type: secondsLeft = 0  (or call unlockVault() directly!)"
+victory_message: "Time traveler! You turned a 24-hour wait into an instant win."
+lesson: "Countdown timers that run in your browser depend on your computer's clock and memory. Any global variable or unlock function can be fast-forwarded or called in the Console."
+next_url: "/source-secret/"
+challenge_script: "/assets/alex/time-freeze.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #07 &middot; Sources &amp; Console</p>
+  <h1>The Time Freeze</h1>
+  <p class="challenge-mission">
+    This time-lock vault opens automatically in <strong>24 hours</strong>. You probably don&rsquo;t want to stare at
+    your screen until tomorrow &mdash; peek inside the script in <strong>Sources</strong> and bend time in the <strong>Console</strong>!
+  </p>
+</section>
+
+<section class="stage-card">
+  <div id="clock-panel" class="clock-panel">
+    <p class="clock-caption" style="text-transform:uppercase;letter-spacing:0.08em;font-family:var(--font-mono);font-size:0.78rem;">Time Remaining Until Unlock</p>
+    <p id="clock-digits" class="clock-digits">24:00:00</p>
+    <p id="clock-status" class="clock-caption">Patience is a virtue... or you could hack the timer.</p>
+  </div>
+</section>

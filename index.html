@@ -1,0 +1,230 @@
+---
+layout: alex
+title: "Alex's Challenge Lab"
+description: "10 interactive Chrome DevTools puzzle challenges built for Alex."
+permalink: /
+sitemap: false
+is_hub: true
+---
+<!-- Hey Alex! Already peeking at the HTML? You are going to crush these! -->
+
+<section class="hub-hero">
+  <p class="hub-kicker">10-Level DevTools CTF</p>
+  <h1>Welcome to Alex&rsquo;s Challenge Lab</h1>
+  <p class="hub-lead">
+    Every box on this page is a mini computer puzzle designed to be bypassed using <strong>Chrome DevTools</strong>.
+    Your mission: inspect the page, bend the rules, and crack all 10 challenges!
+  </p>
+
+  <div class="shortcut-bar">
+    <strong>Open Chrome DevTools:</strong>
+    <span>Right-click anywhere &rarr; <strong>Inspect</strong></span>
+    <span>or press <span class="kbd">Ctrl</span> + <span class="kbd">Shift</span> + <span class="kbd">I</span> (Windows/Chromebook)</span>
+    <span>or <span class="kbd">Cmd</span> + <span class="kbd">Option</span> + <span class="kbd">I</span> (Mac)</span>
+  </div>
+
+  <div class="progress-panel">
+    <div class="progress-header">
+      <span>Mission Progress</span>
+      <span id="hub-progress-count">0 / 10 Cracked</span>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div id="hub-progress-fill" class="progress-fill"></div>
+    </div>
+  </div>
+</section>
+
+<section id="grand-finale" class="grand-finale" hidden>
+  <span class="grand-finale-badge">Master Decoder Certificate &middot; 10 / 10</span>
+  <h2>You Cracked Every Single Challenge, Alex!</h2>
+  <p>
+    HTML overlays, secret CSS, Local Storage gates, JavaScript timers, regenerating shields, and phone viewports &mdash;
+    nothing could stop you. Show this screen to Dad to claim your grand prize!
+  </p>
+  <button type="button" id="celebrate-again-btn" class="btn btn-emerald">Launch Victory Confetti</button>
+</section>
+
+<section class="tier-section" aria-labelledby="tier-1">
+  <div class="tier-heading-row">
+    <h2 id="tier-1" class="tier-heading">
+      <span class="tier-tag">Level 1</span>
+      Elements Tab (HTML &amp; CSS)
+    </h2>
+    <p class="tier-subtitle">Inspect tags, tweak attributes, and uncover hidden ink.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <a class="challenge-card" data-challenge="padlocked-vault" href="/padlocked-vault/">
+      <div class="card-top">
+        <span class="card-number">#01</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">The Padlocked Vault</h3>
+      <p class="card-desc">A big warning shield and a disabled button guard the treasure. Clear the path and open the vault.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="invisible-ink" href="/invisible-ink/">
+      <div class="card-top">
+        <span class="card-number">#02</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">Invisible Ink</h3>
+      <p class="card-desc">Three secret code words are hiding right on the page inside comments, invisible styles, and password dots.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="catch-me" href="/catch-me/">
+      <div class="card-top">
+        <span class="card-number">#03</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">Catch Me If You Can</h3>
+      <p class="card-desc">Every time your mouse gets close, this sneaky button teleports away. Outsmart the trap to click it.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="tier-section" aria-labelledby="tier-2">
+  <div class="tier-heading-row">
+    <h2 id="tier-2" class="tier-heading">
+      <span class="tier-tag">Level 2</span>
+      Application Tab (Browser Storage)
+    </h2>
+    <p class="tier-subtitle">Inspect and rewrite what your browser remembers.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <a class="challenge-card" data-challenge="vip-pass" href="/vip-pass/">
+      <div class="card-top">
+        <span class="card-number">#04</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">VIP Pass Only</h3>
+      <p class="card-desc">The velvet rope only lets admins with 1,000 VIP coins past. Too bad your browser trusts Local Storage.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="one-shot-safe" href="/one-shot-safe/">
+      <div class="card-top">
+        <span class="card-number">#05</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">One-Shot Safe</h3>
+      <p class="card-desc">Guess wrong once and the safe locks you out forever&hellip; or until you erase its memory.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="tier-section" aria-labelledby="tier-3">
+  <div class="tier-heading-row">
+    <h2 id="tier-3" class="tier-heading">
+      <span class="tier-tag">Level 3</span>
+      Console &amp; Sources Tabs (JavaScript)
+    </h2>
+    <p class="tier-subtitle">Read live code, jump ahead, and automate boring work.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <a class="challenge-card" data-challenge="click-10000" href="/click-10000/">
+      <div class="card-top">
+        <span class="card-number">#06</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">Clickocalypse 10,000</h3>
+      <p class="card-desc">Click this button 10,000 times to win! Unless you know a way to make JavaScript do the work in 0.1 seconds.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="time-freeze" href="/time-freeze/">
+      <div class="card-top">
+        <span class="card-number">#07</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">The Time Freeze</h3>
+      <p class="card-desc">The vault unlocks in 24 hours. Don&rsquo;t wait all day &mdash; fast-forward the clock in the Console.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="source-secret" href="/source-secret/">
+      <div class="card-top">
+        <span class="card-number">#08</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">The Glass Lockbox</h3>
+      <p class="card-desc">This lock checks your password right inside browser JavaScript. Open the Sources tab and peek inside.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<section class="tier-section" aria-labelledby="tier-4">
+  <div class="tier-heading-row">
+    <h2 id="tier-4" class="tier-heading">
+      <span class="tier-tag">Level 4</span>
+      Boss Battles
+    </h2>
+    <p class="tier-subtitle">Combine your DevTools superpowers to beat the final traps.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <a class="challenge-card" data-challenge="regenerating-shield" href="/regenerating-shield/">
+      <div class="card-top">
+        <span class="card-number">#09</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">The Regenerating Shield</h3>
+      <p class="card-desc">Delete this forcefield and it grows right back! Can you slip past it without deleting the node?</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <a class="challenge-card" data-challenge="pocket-portal" href="/pocket-portal/">
+      <div class="card-top">
+        <span class="card-number">#10</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">Pocket-Sized Portal</h3>
+      <p class="card-desc">This final portal rejects giant desktop screens. Pretend your browser is a phone to step inside.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="hub-footer-bar">
+  <p class="hub-footer-note">
+    <strong>Pro tip:</strong> Never trust what runs only in the browser &mdash; any rule on a web page can be edited by the person holding the keyboard!
+  </p>
+  <button type="button" id="reset-progress-btn" class="btn btn-ghost">Reset Progress</button>
+</div>

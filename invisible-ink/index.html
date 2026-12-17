@@ -1,0 +1,70 @@
+---
+layout: alex
+title: "Invisible Ink"
+description: "Challenge 02: Reveal three hidden code words using Chrome DevTools Elements and Styles panels."
+permalink: /invisible-ink/
+sitemap: false
+challenge_id: "invisible-ink"
+tier: "Level 1 · Elements Tab"
+hint1: "Inspect each of the 3 clue cards! Look inside the HTML tags for green comments (<!-- ... -->) and hidden text."
+hint2: "For Box 2, uncheck opacity: 0 and color: #07100d in the Styles panel. For Box 3, change type=\"password\" on the <input> to type=\"text\"!"
+victory_message: "Master detective! Nothing hidden in HTML comments, sneaky CSS, or password dots can hide from you."
+lesson: "Web pages often hide information visually with CSS or type=\"password\", but the browser still downloads the real text in the HTML so anyone using Inspect can read it."
+next_url: "/catch-me/"
+challenge_script: "/assets/alex/invisible-ink.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #02 &middot; Elements Tab</p>
+  <h1>Invisible Ink</h1>
+  <p class="challenge-mission">
+    Three secret code words are hiding inside the clue cards below. Use <strong>Inspect</strong> to uncover all three,
+    type them into the decoder boxes, and hit <strong>Decode</strong>!
+  </p>
+</section>
+
+<section class="stage-card">
+  <h2 class="stage-title">Secret Clue Cards</h2>
+  <div class="clue-grid">
+    <div id="clue-card-1" class="clue-card">
+      <p class="clue-card-label">Clue #1 &middot; Whispering Note</p>
+      <p>The page creator left a secret note inside the HTML right here. It doesn&rsquo;t show on screen!</p>
+      <!-- Psst Alex! Secret Clue #1 is: TURBO -->
+    </div>
+
+    <div id="clue-card-2" class="clue-card">
+      <p class="clue-card-label">Clue #2 &middot; Ghost Text</p>
+      <p>There is a word painted in invisible ink inside this box:</p>
+      <div class="clue-blank-box">
+        <span id="secret-ink" style="opacity: 0; color: #07100d; font-family: var(--font-mono); font-weight: 700;">PENGUIN</span>
+      </div>
+    </div>
+
+    <div id="clue-card-3" class="clue-card">
+      <p class="clue-card-label">Clue #3 &middot; Masked Input</p>
+      <p>The secret code is already typed inside this box, hidden behind password dots:</p>
+      <label for="locked-code" style="display:block; font-size:0.82rem; color:var(--lab-muted); margin-bottom:6px;">Secret Field</label>
+      <input type="password" id="locked-code" class="lab-input" value="ROCKET42" readonly>
+    </div>
+  </div>
+
+  <h2 class="stage-title">Decoder Lock</h2>
+  <form id="decoder-form" novalidate>
+    <div class="decoder-grid">
+      <div class="decoder-field">
+        <label for="code-1">Clue #1 Word</label>
+        <input type="text" id="code-1" class="lab-input" placeholder="Clue #1" autocomplete="off">
+      </div>
+      <div class="decoder-field">
+        <label for="code-2">Clue #2 Word</label>
+        <input type="text" id="code-2" class="lab-input" placeholder="Clue #2" autocomplete="off">
+      </div>
+      <div class="decoder-field">
+        <label for="code-3">Clue #3 Word</label>
+        <input type="text" id="code-3" class="lab-input" placeholder="Clue #3" autocomplete="off">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Decode Secret Words</button>
+    <p id="decoder-feedback" class="feedback-banner" hidden></p>
+  </form>
+</section>
