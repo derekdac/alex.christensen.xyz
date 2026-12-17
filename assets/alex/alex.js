@@ -8,9 +8,10 @@
     "catch-me",
     "vip-pass",
     "one-shot-safe",
+    "signal-intercept",
+    "source-secret",
     "click-10000",
     "time-freeze",
-    "source-secret",
     "regenerating-shield",
     "pocket-portal"
   ];
@@ -139,15 +140,41 @@
     launchConfetti();
   }
 
+  function clearLegacyCookies() {
+    document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/vip-pass";
+    document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/vip-pass/";
+    document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+  }
+
+  function resetChallenge(id) {
+    try {
+      var list = getSolved().filter(function (item) {
+        return item !== id;
+      });
+      saveSolved(list);
+
+      if (id === "vip-pass") {
+        localStorage.removeItem("isAdmin");
+        localStorage.removeItem("vipCoins");
+        clearLegacyCookies();
+      } else if (id === "one-shot-safe") {
+        localStorage.removeItem("oneShotLockedOut");
+        sessionStorage.removeItem("oneShotSawCode");
+      }
+    } catch (err) {
+      // Ignore storage errors
+    }
+    window.location.reload();
+  }
+
   function resetAll() {
     try {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem("isAdmin");
       localStorage.removeItem("vipCoins");
       localStorage.removeItem("oneShotLockedOut");
-      document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/vip-pass";
-      document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/vip-pass/";
-      document.cookie = "alex_role=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      sessionStorage.removeItem("oneShotSawCode");
+      clearLegacyCookies();
     } catch (err) {
       // Ignore storage errors
     }
@@ -188,6 +215,13 @@
           showVictoryCard();
         });
       }
+    }
+
+    var resetBtn = document.getElementById("reset-challenge-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        resetChallenge(challengeId);
+      });
     }
   }
 
@@ -238,7 +272,7 @@
     var resetBtn = document.getElementById("reset-progress-btn");
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        if (window.confirm("Reset all challenge progress and start fresh from 0 / 10?")) {
+        if (window.confirm("Reset all challenge progress and start fresh from 0 / 11?")) {
           resetAll();
         }
       });
@@ -251,6 +285,7 @@
     getSolved: getSolved,
     isSolved: isSolved,
     markSolved: markSolved,
+    resetChallenge: resetChallenge,
     resetAll: resetAll,
     launchConfetti: launchConfetti
   };

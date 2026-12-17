@@ -7,7 +7,7 @@ sitemap: false
 challenge_id: "invisible-ink"
 tier: "Level 1 · Elements Tab"
 hint1: "Inspect each of the 3 clue cards! Look inside the HTML tags for green comments (<!-- ... -->) and hidden text."
-hint2: "For Box 2, uncheck opacity: 0 and color: #07100d in the Styles panel. For Box 3, change type=\"password\" on the <input> to type=\"text\"!"
+hint2: "For Box 2, inspect the blank box and uncheck color: #07100d in the Styles panel. For Box 3, change type=\"password\" on the <input> to type=\"text\"!"
 victory_message: "Master detective! Nothing hidden in HTML comments, sneaky CSS, or password dots can hide from you."
 lesson: "Web pages often hide information visually with CSS or type=\"password\", but the browser still downloads the real text in the HTML so anyone using Inspect can read it."
 next_url: "/catch-me/"
@@ -36,7 +36,7 @@ challenge_script: "/assets/alex/invisible-ink.js"
       <p class="clue-card-label">Clue #2 &middot; Ghost Text</p>
       <p>There is a word painted in invisible ink inside this box:</p>
       <div class="clue-blank-box">
-        <span id="secret-ink" style="opacity: 0; color: #07100d; font-family: var(--font-mono); font-weight: 700;">PENGUIN</span>
+        <span id="secret-ink" style="color: #07100d; font-family: var(--font-mono); font-weight: 700;">PENGUIN</span>
       </div>
     </div>
 
@@ -44,7 +44,7 @@ challenge_script: "/assets/alex/invisible-ink.js"
       <p class="clue-card-label">Clue #3 &middot; Masked Input</p>
       <p>The secret code is already typed inside this box, hidden behind password dots:</p>
       <label for="locked-code" style="display:block; font-size:0.82rem; color:var(--lab-muted); margin-bottom:6px;">Secret Field</label>
-      <input type="password" id="locked-code" class="lab-input" value="ROCKET42" readonly>
+      <input type="password" id="locked-code" class="lab-input" readonly>
     </div>
   </div>
 

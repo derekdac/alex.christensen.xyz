@@ -9,12 +9,13 @@
       if (localStorage.getItem("vipCoins") === null) {
         localStorage.setItem("vipCoins", "5");
       }
-      if (document.cookie.indexOf("alex_role=") === -1) {
-        document.cookie = "alex_role=kid; path=/vip-pass";
-      }
     } catch (err) {
       // Ignore storage errors
     }
+  }
+
+  function cleanValue(raw) {
+    return String(raw || "").trim().replace(/^["']|["']$/g, "");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -29,11 +30,13 @@
     var valCoinsEl = document.getElementById("val-vip-coins");
     var recheckBtn = document.getElementById("recheck-vip-btn");
 
+    var alreadySolvedOnLoad = Boolean(window.AlexLab && window.AlexLab.isSolved("vip-pass"));
     var victoryTriggered = false;
+    var pollId = null;
 
     function checkVip(shouldCelebrate) {
-      var adminRaw = "";
-      var coinsRaw = "";
+      var adminRaw = null;
+      var coinsRaw = null;
       try {
         adminRaw = localStorage.getItem("isAdmin");
         coinsRaw = localStorage.getItem("vipCoins");
@@ -42,9 +45,10 @@
         coinsRaw = null;
       }
 
-      var adminOk = adminRaw === "true";
-      var coinsNum = Number(coinsRaw);
-      var coinsOk = coinsRaw !== null && coinsRaw !== "" && !isNaN(coinsNum) && coinsNum >= 1000;
+      var adminOk = cleanValue(adminRaw).toLowerCase() === "true";
+      var coinsClean = cleanValue(coinsRaw);
+      var coinsNum = Number(coinsClean);
+      var coinsOk = coinsClean !== "" && !isNaN(coinsNum) && coinsNum >= 1000;
 
       if (valAdminEl) valAdminEl.textContent = adminRaw === null ? "(missing)" : adminRaw;
       if (valCoinsEl) valCoinsEl.textContent = coinsRaw === null ? "(missing)" : coinsRaw;
@@ -56,9 +60,13 @@
         if (rope) rope.classList.add("is-open");
         if (headline) headline.textContent = "VIP Access Granted!";
         if (subline) subline.textContent = "Step right past the velvet rope, High-Roller Admin!";
-        if (!victoryTriggered && shouldCelebrate !== false) {
+        if (!victoryTriggered) {
           victoryTriggered = true;
-          if (window.AlexLab) {
+          if (pollId !== null) {
+            clearInterval(pollId);
+            pollId = null;
+          }
+          if (shouldCelebrate !== false && window.AlexLab) {
             window.AlexLab.markSolved("vip-pass");
           }
         }
@@ -79,11 +87,13 @@
       checkVip(true);
     });
 
-    checkVip(true);
-    setInterval(function () {
-      if (!victoryTriggered) {
-        checkVip(true);
-      }
-    }, 800);
+    checkVip(!alreadySolvedOnLoad);
+    if (!victoryTriggered) {
+      pollId = setInterval(function () {
+        if (!victoryTriggered) {
+          checkVip(true);
+        }
+      }, 800);
+    }
   });
 })();

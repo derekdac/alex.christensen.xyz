@@ -1,7 +1,7 @@
 ---
 layout: alex
 title: "Alex's Challenge Lab"
-description: "10 interactive Chrome DevTools puzzle challenges built for Alex."
+description: "11 interactive Chrome DevTools puzzle challenges built for Alex."
 permalink: /
 sitemap: false
 is_hub: true
@@ -9,11 +9,11 @@ is_hub: true
 <!-- Hey Alex! Already peeking at the HTML? You are going to crush these! -->
 
 <section class="hub-hero">
-  <p class="hub-kicker">10-Level DevTools CTF</p>
+  <p class="hub-kicker">11-Level DevTools CTF</p>
   <h1>Welcome to Alex&rsquo;s Challenge Lab</h1>
   <p class="hub-lead">
     Every box on this page is a mini computer puzzle designed to be bypassed using <strong>Chrome DevTools</strong>.
-    Your mission: inspect the page, bend the rules, and crack all 10 challenges!
+    Your mission: inspect the page, bend the rules, and crack all 11 challenges!
   </p>
 
   <div class="shortcut-bar">
@@ -26,7 +26,7 @@ is_hub: true
   <div class="progress-panel">
     <div class="progress-header">
       <span>Mission Progress</span>
-      <span id="hub-progress-count">0 / 10 Cracked</span>
+      <span id="hub-progress-count">0 / 11 Cracked</span>
     </div>
     <div class="progress-track" aria-hidden="true">
       <div id="hub-progress-fill" class="progress-fill"></div>
@@ -35,11 +35,11 @@ is_hub: true
 </section>
 
 <section id="grand-finale" class="grand-finale" hidden>
-  <span class="grand-finale-badge">Master Decoder Certificate &middot; 10 / 10</span>
+  <span class="grand-finale-badge">Master Decoder Certificate &middot; 11 / 11</span>
   <h2>You Cracked Every Single Challenge, Alex!</h2>
   <p>
-    HTML overlays, secret CSS, Local Storage gates, JavaScript timers, regenerating shields, and phone viewports &mdash;
-    nothing could stop you. Show this screen to Dad to claim your grand prize!
+    HTML overlays, secret CSS, Local Storage gates, hidden network signals, JavaScript timers, regenerating shields,
+    and phone viewports &mdash; nothing could stop you. Show this screen to Dad to claim your grand prize!
   </p>
   <button type="button" id="celebrate-again-btn" class="btn btn-emerald">Launch Victory Confetti</button>
 </section>
@@ -60,7 +60,7 @@ is_hub: true
         <span class="card-status">LOCKED</span>
       </div>
       <h3 class="card-title">The Padlocked Vault</h3>
-      <p class="card-desc">A big warning shield and a disabled button guard the treasure. Clear the path and open the vault.</p>
+      <p class="card-desc">A big warning shield and a locked button guard the treasure. Clear the path and open the vault.</p>
       <div class="card-foot">
         <span>Open Challenge</span>
         <span>&rarr;</span>
@@ -99,9 +99,9 @@ is_hub: true
   <div class="tier-heading-row">
     <h2 id="tier-2" class="tier-heading">
       <span class="tier-tag">Level 2</span>
-      Application Tab (Browser Storage)
+      Application &amp; Network Tabs
     </h2>
-    <p class="tier-subtitle">Inspect and rewrite what your browser remembers.</p>
+    <p class="tier-subtitle">Inspect browser storage and intercept hidden traffic.</p>
   </div>
 
   <div class="challenge-grid">
@@ -130,6 +130,19 @@ is_hub: true
         <span>&rarr;</span>
       </div>
     </a>
+
+    <a class="challenge-card" data-challenge="signal-intercept" href="/signal-intercept/">
+      <div class="card-top">
+        <span class="card-number">#06</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">Signal Intercept</h3>
+      <p class="card-desc">A hidden satellite transmission happens behind the scenes when this page loads. Sniff it out in the Network tab.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
   </div>
 </section>
 
@@ -137,15 +150,28 @@ is_hub: true
   <div class="tier-heading-row">
     <h2 id="tier-3" class="tier-heading">
       <span class="tier-tag">Level 3</span>
-      Console &amp; Sources Tabs (JavaScript)
+      Sources &amp; Console Tabs (JavaScript)
     </h2>
-    <p class="tier-subtitle">Read live code, jump ahead, and automate boring work.</p>
+    <p class="tier-subtitle">Read live code, tweak variables, and automate boring work.</p>
   </div>
 
   <div class="challenge-grid">
+    <a class="challenge-card" data-challenge="source-secret" href="/source-secret/">
+      <div class="card-top">
+        <span class="card-number">#07</span>
+        <span class="card-status">LOCKED</span>
+      </div>
+      <h3 class="card-title">The Glass Lockbox</h3>
+      <p class="card-desc">This lock checks your password right inside browser JavaScript. Open the Sources tab and peek inside.</p>
+      <div class="card-foot">
+        <span>Open Challenge</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
     <a class="challenge-card" data-challenge="click-10000" href="/click-10000/">
       <div class="card-top">
-        <span class="card-number">#06</span>
+        <span class="card-number">#08</span>
         <span class="card-status">LOCKED</span>
       </div>
       <h3 class="card-title">Clickocalypse 10,000</h3>
@@ -158,24 +184,11 @@ is_hub: true
 
     <a class="challenge-card" data-challenge="time-freeze" href="/time-freeze/">
       <div class="card-top">
-        <span class="card-number">#07</span>
+        <span class="card-number">#09</span>
         <span class="card-status">LOCKED</span>
       </div>
       <h3 class="card-title">The Time Freeze</h3>
       <p class="card-desc">The vault unlocks in 24 hours. Don&rsquo;t wait all day &mdash; fast-forward the clock in the Console.</p>
-      <div class="card-foot">
-        <span>Open Challenge</span>
-        <span>&rarr;</span>
-      </div>
-    </a>
-
-    <a class="challenge-card" data-challenge="source-secret" href="/source-secret/">
-      <div class="card-top">
-        <span class="card-number">#08</span>
-        <span class="card-status">LOCKED</span>
-      </div>
-      <h3 class="card-title">The Glass Lockbox</h3>
-      <p class="card-desc">This lock checks your password right inside browser JavaScript. Open the Sources tab and peek inside.</p>
       <div class="card-foot">
         <span>Open Challenge</span>
         <span>&rarr;</span>
@@ -196,7 +209,7 @@ is_hub: true
   <div class="challenge-grid">
     <a class="challenge-card" data-challenge="regenerating-shield" href="/regenerating-shield/">
       <div class="card-top">
-        <span class="card-number">#09</span>
+        <span class="card-number">#10</span>
         <span class="card-status">LOCKED</span>
       </div>
       <h3 class="card-title">The Regenerating Shield</h3>
@@ -209,7 +222,7 @@ is_hub: true
 
     <a class="challenge-card" data-challenge="pocket-portal" href="/pocket-portal/">
       <div class="card-top">
-        <span class="card-number">#10</span>
+        <span class="card-number">#11</span>
         <span class="card-status">LOCKED</span>
       </div>
       <h3 class="card-title">Pocket-Sized Portal</h3>

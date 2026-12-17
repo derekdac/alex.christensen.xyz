@@ -7,9 +7,9 @@ sitemap: false
 challenge_id: "vip-pass"
 tier: "Level 2 · Application Tab"
 hint1: "Open DevTools and click the Application tab (you might need to click >> to see it). Look under Storage -> Local Storage on the left!"
-hint2: "Click the website URL under Local Storage, double-click 'false' next to isAdmin and type true, then change vipCoins to 1000 (or more) and click Re-Check VIP Pass!"
+hint2: "Click the website URL under Local Storage. Double-click false next to isAdmin and type true (no quotes), then change vipCoins to 1000 or more!"
 victory_message: "Welcome to the VIP Lounge, Admin! The bouncer checked your badge and never suspected a thing."
-lesson: "Local Storage lives right on your own computer. Websites should never trust values stored in localStorage or cookies without checking a real server first."
+lesson: "Local Storage lives right on your own computer. Websites should never trust values stored in localStorage without checking a real server first."
 next_url: "/one-shot-safe/"
 challenge_script: "/assets/alex/vip-pass.js"
 ---
@@ -18,8 +18,9 @@ challenge_script: "/assets/alex/vip-pass.js"
   <p class="challenge-kicker">Challenge #04 &middot; Application Tab</p>
   <h1>VIP Pass Only</h1>
   <p class="challenge-mission">
-    This VIP club only lets in visitors whose browser says <code>isAdmin = &quot;true&quot;</code> AND who hold at least
-    <code>1000</code> <code>vipCoins</code>. Open the <strong>Application</strong> tab in DevTools and rewrite your browser&rsquo;s memory!
+    This VIP club only lets in visitors whose browser memory says they are an admin (<code>true</code>, no quotes) AND
+    who hold at least <code>1000</code> VIP coins. Open the <strong>Application</strong> tab in DevTools and rewrite your
+    browser&rsquo;s storage!
   </p>
 </section>
 
@@ -31,12 +32,12 @@ challenge_script: "/assets/alex/vip-pass.js"
 
   <div class="vip-status-grid">
     <div id="card-is-admin" class="vip-meter-card">
-      <p class="vip-meter-label">localStorage.isAdmin</p>
+      <p class="vip-meter-label">Admin Clearance</p>
       <p id="val-is-admin" class="vip-meter-value">false</p>
       <p class="vip-meter-req">Required: <code>true</code></p>
     </div>
     <div id="card-vip-coins" class="vip-meter-card">
-      <p class="vip-meter-label">localStorage.vipCoins</p>
+      <p class="vip-meter-label">VIP Gold Coins</p>
       <p id="val-vip-coins" class="vip-meter-value">5</p>
       <p class="vip-meter-req">Required: <code>1000+</code></p>
     </div>

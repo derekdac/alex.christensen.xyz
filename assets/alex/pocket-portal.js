@@ -55,7 +55,12 @@
     }
 
     enterBtn.addEventListener("click", function () {
-      if (window.innerWidth > MAX_PORTAL_WIDTH) return;
+      if (window.innerWidth > MAX_PORTAL_WIDTH) {
+        if (msgEl) {
+          msgEl.textContent = "Nice try unhiding the button, hacker! My scanner STILL sees a " + window.innerWidth + "px screen — shrink it to 430px or less!";
+        }
+        return;
+      }
       portalEntered = true;
       enterBtn.textContent = "Portal Crossed!";
       if (msgEl) msgEl.textContent = "You stepped through the pocket portal! Final boss defeated!";

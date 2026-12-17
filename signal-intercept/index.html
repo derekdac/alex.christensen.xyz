@@ -1,0 +1,55 @@
+---
+layout: alex
+title: "Signal Intercept"
+description: "Challenge 06: Sniff out a hidden background JSON response in the Chrome DevTools Network tab."
+permalink: /signal-intercept/
+sitemap: false
+challenge_id: "signal-intercept"
+tier: "Level 2 · Network Tab"
+hint1: "Open the Network tab in DevTools, then click the Ping Satellite button (or reload the page) to watch hidden background requests appear!"
+hint2: "In the Network tab, click secret-transmission.json, then open the Response (or Preview) tab to read the access_code!"
+victory_message: "Transmission intercepted! Nothing flying between a web page and its server escapes the Network tab."
+lesson: "Even when a page never prints downloaded data on screen, Chrome's Network tab shows every background request and its JSON response."
+next_url: "/source-secret/"
+challenge_script: "/assets/alex/signal-intercept.js"
+---
+
+<section class="challenge-intro">
+  <p class="challenge-kicker">Challenge #06 &middot; Network Tab</p>
+  <h1>Signal Intercept</h1>
+  <p class="challenge-mission">
+    When this satellite receiver pings orbit, a secret JSON transmission arrives quietly behind the scenes without ever
+    showing the code on screen. Open the <strong>Network</strong> tab in DevTools, intercept the signal, and enter the
+    access code below!
+  </p>
+</section>
+
+<section class="stage-card">
+  <div class="signal-panel">
+    <div class="signal-status-row">
+      <div class="signal-status-pill">
+        <span class="signal-dot" aria-hidden="true"></span>
+        <span id="signal-status">Standby &mdash; Waiting to ping satellite...</span>
+      </div>
+      <button type="button" id="ping-satellite-btn" class="btn btn-secondary">Ping Satellite</button>
+    </div>
+
+    <p class="signal-note">
+      Receiver ready on frequency <code>ORBITAL-RELAY-7</code>. Hidden background traffic is encrypted from display &mdash; inspect the raw response to read it!
+    </p>
+
+    <form id="signal-form" class="inline-form" novalidate>
+      <label for="signal-code-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Intercepted access code</label>
+      <input
+        type="text"
+        id="signal-code-input"
+        class="lab-input"
+        placeholder="Enter intercepted access code"
+        autocomplete="off"
+      >
+      <button type="submit" id="signal-submit-btn" class="btn btn-primary">Verify Access Code</button>
+    </form>
+
+    <p id="signal-feedback" class="feedback-banner" hidden></p>
+  </div>
+</section>

@@ -1,4 +1,4 @@
-// Challenge #08: The Glass Lockbox
+// Challenge #07: The Glass Lockbox
 // Welcome to the Sources tab, Alex!
 // Because this runs in the browser, you can read every single line right here:
 
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     } else if (feedback) {
       feedback.hidden = false;
       feedback.className = "feedback-banner is-error";
-      feedback.textContent = "Nope! Try opening Sources -> assets/alex/source-secret.js to read the secret.";
+      feedback.textContent = "Access Denied! Have you looked at this page's JavaScript files in the Sources tab?";
     }
   });
 });

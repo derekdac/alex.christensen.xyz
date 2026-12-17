@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/alex/alex.css?v=2">
+  <link rel="stylesheet" href="/assets/alex/alex.css?v=3">
 </head>
 <body class="lab-body"{% if page.is_hub %} data-hub="true"{% endif %}{% if page.challenge_id %} data-challenge-id="{{ page.challenge_id }}"{% endif %}>
   <header class="lab-header">
@@ -21,7 +21,7 @@
         <span class="lab-brand-text">Alex&rsquo;s Challenge Lab</span>
       </a>
       <div class="lab-header-meta">
-        <span id="hub-progress-pill" class="status-pill">0 / 10 Cracked</span>
+        <span id="hub-progress-pill" class="status-pill">0 / 11 Cracked</span>
         <a class="lab-home-link" href="https://christensen.xyz">christensen.xyz</a>
       </div>
       {% else %}
@@ -74,6 +74,7 @@
           <button type="button" id="hint-btn-1" class="btn btn-hint">Need a hint?</button>
           <button type="button" id="hint-btn-2" class="btn btn-hint" hidden>Still stuck? Show Hint #2</button>
           <button type="button" id="show-victory-btn" class="btn btn-ghost" hidden>Show Victory Note</button>
+          <button type="button" id="reset-challenge-btn" class="btn btn-ghost">Reset Challenge</button>
         </div>
         <div id="hint-box-1" class="hint-box" hidden>
           <span class="hint-tag">Hint #1</span>
@@ -89,9 +90,9 @@
   </main>
 
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <script src="/assets/alex/alex.js?v=2"></script>
+  <script src="/assets/alex/alex.js?v=3"></script>
   {% if page.challenge_script %}
-  <script src="{{ page.challenge_script }}"></script>
+  <script src="{{ page.challenge_script }}?v=3"></script>
   {% endif %}
 </body>
 </html>

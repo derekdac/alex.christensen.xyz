@@ -18,8 +18,8 @@
     if (!arena || !btn) return;
 
     var dodges = 0;
-    var lastX = -1;
-    var lastY = -1;
+    var lastX = btn.offsetLeft || 0;
+    var lastY = btn.offsetTop || 0;
     var caught = false;
 
     function dodgePointer() {
@@ -50,13 +50,11 @@
     }
 
     btn.addEventListener("mouseenter", dodgePointer);
-    btn.addEventListener("pointerenter", dodgePointer);
 
     btn.addEventListener("click", function () {
       if (caught) return;
       caught = true;
       btn.removeEventListener("mouseenter", dodgePointer);
-      btn.removeEventListener("pointerenter", dodgePointer);
       btn.textContent = "Caught!";
       btn.classList.remove("btn-primary");
       btn.classList.add("btn-emerald");

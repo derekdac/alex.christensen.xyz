@@ -1,4 +1,4 @@
-// Challenge #09: The Regenerating Shield
+// Challenge #10: The Regenerating Shield
 // Watches #boss-arena for removed nodes (childList ONLY, not style/attribute changes!).
 
 (function () {
@@ -20,7 +20,13 @@
 
     var taunt = document.createElement("p");
     taunt.id = "regen-taunt";
-    taunt.textContent = "Haha! Grew right back! Regenerated " + count + (count === 1 ? " time!" : " times!") + " Hint: try hiding me instead of deleting me.";
+    if (count === 1) {
+      taunt.textContent = "Haha! Grew right back! You can't get rid of me that easily!";
+    } else if (count === 2) {
+      taunt.textContent = "Regenerated 2 times! Deleting me won't work!";
+    } else {
+      taunt.textContent = "Regenerated " + count + " times! Wait... what if you DON'T delete me, and find another way to make me invisible?";
+    }
 
     overlay.appendChild(badge);
     overlay.appendChild(heading);

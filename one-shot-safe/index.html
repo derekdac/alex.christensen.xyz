@@ -7,10 +7,10 @@ sitemap: false
 challenge_id: "one-shot-safe"
 tier: "Level 2 · Application Tab"
 hint1: "Guess any 3-digit number first to see what the safe tells you! Once it locks you out, check Application -> Local Storage."
-hint2: "Find the key named oneShotLockedOut in Local Storage and delete it (or change 'true' to 'false'). Then enter the secret code 482!"
+hint2: "Find the key named oneShotLockedOut in Local Storage and delete it (or change it to false without quotes). Then enter the 3-digit secret code the safe accidentally revealed!"
 victory_message: "Safe cracked! Even a 'permanent' lockout is easy to undo when the lock only lives in your browser."
-lesson: "Any limit or lockout saved only in Local Storage or cookies can be cleared by deleting the key, clearing site data, or opening an Incognito window."
-next_url: "/click-10000/"
+lesson: "Any limit or lockout saved only in Local Storage or cookies can be undone in seconds by deleting the key or clearing site data (even an Incognito window ignores old lockouts, though your normal tab is what tracks your progress!)."
+next_url: "/signal-intercept/"
 challenge_script: "/assets/alex/one-shot-safe.js"
 ---
 
@@ -42,5 +42,7 @@ challenge_script: "/assets/alex/one-shot-safe.js"
       >
       <button type="submit" id="safe-submit-btn" class="btn btn-primary">Try Code</button>
     </form>
+
+    <p id="safe-remember-note" class="safe-remember-note" hidden></p>
   </div>
 </section>

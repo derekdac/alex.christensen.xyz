@@ -1,4 +1,4 @@
-// Challenge #06: Clickocalypse 10,000
+// Challenge #08: Clickocalypse 10,000
 // Hint: Try inspecting these global variables in the DevTools Console!
 
 window.clicks = 0;
@@ -7,6 +7,7 @@ window.GOAL = 10000;
 (function () {
   var solved = false;
   var renderScheduled = false;
+  var pollId = null;
 
   function milestoneText(count) {
     if (count >= window.GOAL) return "CLICKOCALYPSE COMPLETE! Arcade unlocked!";
@@ -33,6 +34,10 @@ window.GOAL = 10000;
 
     if (!solved && current >= window.GOAL) {
       solved = true;
+      if (pollId !== null) {
+        clearInterval(pollId);
+        pollId = null;
+      }
       if (btn) {
         btn.textContent = "10,000 Reached!";
         btn.classList.remove("btn-primary");
@@ -65,6 +70,9 @@ window.GOAL = 10000;
   };
 
   document.addEventListener("DOMContentLoaded", function () {
+    console.log("%cCLICKOCALYPSE READY — clicks = " + window.clicks + " / " + window.GOAL, "color:#00ff88;font-weight:bold;");
+    console.log("Tip: Try typing clicks in the Console below!");
+
     var btn = document.getElementById("click-btn");
     if (btn) {
       btn.addEventListener("click", window.addClick);
@@ -73,7 +81,7 @@ window.GOAL = 10000;
     render();
 
     // Sync UI if Alex changes `clicks` directly in the Console
-    setInterval(function () {
+    pollId = setInterval(function () {
       if (!solved) {
         render();
       }

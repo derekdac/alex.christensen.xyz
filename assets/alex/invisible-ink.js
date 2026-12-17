@@ -8,6 +8,11 @@
   };
 
   document.addEventListener("DOMContentLoaded", function () {
+    var lockedCode = document.getElementById("locked-code");
+    if (lockedCode) {
+      lockedCode.value = ANSWERS.code3;
+    }
+
     var form = document.getElementById("decoder-form");
     var input1 = document.getElementById("code-1");
     var input2 = document.getElementById("code-2");

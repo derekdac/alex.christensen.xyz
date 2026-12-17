@@ -7,7 +7,7 @@ sitemap: false
 challenge_id: "padlocked-vault"
 tier: "Level 1 · Elements Tab"
 hint1: "Right-click the dark 'ACCESS DENIED' box and pick Inspect. Delete that overlay <div> using Backspace or Delete!"
-hint2: "Now the 'Open the Vault' button is visible, but still disabled. Double-click the word 'disabled' on the <button> tag in Elements and delete it!"
+hint2: "Now the 'Open the Vault' button is visible, but still disabled. In Elements, double-click disabled=\"\" on the <button> tag and delete it (or right-click the <button> -> Edit as HTML and remove disabled)!"
 victory_message: "Boom! You cleared the guard shield AND unlocked the disabled button like a pro."
 lesson: "HTML shields and 'disabled' attributes only exist inside your own browser tab. Deleting an overlay or editing an attribute instantly changes what your screen lets you click."
 next_url: "/invisible-ink/"
@@ -18,8 +18,8 @@ challenge_script: "/assets/alex/padlocked-vault.js"
   <p class="challenge-kicker">Challenge #01 &middot; Elements Tab</p>
   <h1>The Padlocked Vault</h1>
   <p class="challenge-mission">
-    A giant security shield is blocking the vault button, and even underneath, the button is locked with a
-    <code>disabled</code> attribute. Use the <strong>Elements</strong> tab in DevTools to clear the way and click
+    A giant security shield is blocking the vault button &mdash; and even once you remove the wall, the button itself
+    is locked! Use the <strong>Elements</strong> tab in DevTools to clear the path and click
     <strong>Open the Vault</strong>!
   </p>
 </section>
